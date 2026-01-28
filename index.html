@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Bani 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffd1dc);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 5px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: normal;
+      color: #555;
+      margin-bottom: 30px;
+      animation: fadeIn 2.2s ease;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #e63b73;
+    }
+
+    #msg {
+      margin-top: 35px;
+      font-size: 22px;
+      color: #333;
+      min-height: 32px;
+      max-width: 80%;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-180px); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="greeting">Hey Bani 👋</h1>
+  <h2>This page is just a small positive corner 😊</h2>
+
+  <button onclick="showMessage()">Click Me 💖</button>
+
+  <p id="msg"></p>
+
+  <script>
+    // Time-based greeting
+    const hour = new Date().getHours();
+    const greeting = document.getElementById("greeting");
+
+    if (hour < 12) greeting.innerText = "Good Morning, Bani ☀️";
+    else if (hour < 18) greeting.innerText = "Good Afternoon, Bani 🌸";
+    else greeting.innerText = "Good Evening, Bani 🌙";
+
+    // Messages (will NOT repeat)
+    const messages = [
+      "Bani, you have a really nice smile 😊",
+      "You bring a calm, positive vibe with you ✨",
+      "Someone thought of you today 💭",
+      "You’re cooler than you give yourself credit for 😎",
+      "This little page exists just to make you smile 💗"
+    ];
+
+    let index = 0;
+    let typing = false;
+
+    function showMessage() {
+      if (typing) return; // prevents overlap
+
+      const msgBox = document.getElementById("msg");
+
+      // Reset after all messages shown
+      if (index >= messages.length) {
+        index = 0;
+        msgBox.innerText = "If you are thinking that I have used AI.Not at all it is completely hand written.Just tring to giving you a suprise😊";
+        return;
+      }
+
+      msgBox.innerHTML = "";
+      typeEffect(messages[index], msgBox);
+      index++;
+      createHearts();
+    }
+
+    // Perfect typing effect (spaces fixed)
+    function typeEffect(text, element) {
+      typing = true;
+      let i = 0;
+
+      const interval = setInterval(() => {
+        element.innerHTML +=
+          text.charAt(i) === " " ? "&nbsp;" : text.charAt(i);
+        i++;
+
+        if (i >= text.length) {
+          clearInterval(interval);
+          typing = false;
+        }
+      }, 40);
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
