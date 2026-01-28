@@ -4,10 +4,13 @@
   <meta charset="UTF-8">
   <title>For Bani 💗</title>
 
+  <!-- IMPORTANT for mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       font-family: "Segoe UI", Arial, sans-serif;
       background: linear-gradient(135deg, #ffe6f0, #ffd1dc);
       display: flex;
@@ -16,25 +19,26 @@
       align-items: center;
       text-align: center;
       overflow: hidden;
+      padding: 20px;
     }
 
     h1 {
-      font-size: 40px;
-      margin-bottom: 5px;
+      font-size: clamp(28px, 8vw, 42px);
+      margin-bottom: 8px;
       animation: fadeIn 1.5s ease;
     }
 
     h2 {
-      font-size: 18px;
+      font-size: clamp(14px, 4.5vw, 20px);
       font-weight: normal;
       color: #555;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       animation: fadeIn 2.2s ease;
     }
 
     button {
-      padding: 14px 30px;
-      font-size: 18px;
+      padding: 14px 32px;
+      font-size: clamp(16px, 4.5vw, 18px);
       border: none;
       border-radius: 30px;
       background: #ff4d88;
@@ -50,16 +54,16 @@
     }
 
     #msg {
-      margin-top: 35px;
-      font-size: 22px;
+      margin-top: 30px;
+      font-size: clamp(16px, 4.8vw, 22px);
       color: #333;
       min-height: 32px;
-      max-width: 80%;
+      max-width: 90%;
     }
 
     .heart {
       position: absolute;
-      font-size: 22px;
+      font-size: clamp(18px, 5vw, 22px);
       animation: floatUp linear forwards;
       pointer-events: none;
     }
@@ -86,7 +90,6 @@
   <p id="msg"></p>
 
   <script>
-    // Time-based greeting
     const hour = new Date().getHours();
     const greeting = document.getElementById("greeting");
 
@@ -94,7 +97,6 @@
     else if (hour < 18) greeting.innerText = "Good Afternoon, Bani 🌸";
     else greeting.innerText = "Good Evening, Bani 🌙";
 
-    // Messages (will NOT repeat)
     const messages = [
       "Bani, you have a really nice smile 😊",
       "You bring a calm, positive vibe with you ✨",
@@ -107,14 +109,14 @@
     let typing = false;
 
     function showMessage() {
-      if (typing) return; // prevents overlap
+      if (typing) return;
 
       const msgBox = document.getElementById("msg");
 
-      // Reset after all messages shown
       if (index >= messages.length) {
         index = 0;
-        msgBox.innerText = "If you are thinking that I have used AI.Not at all it is completely hand written.Just tring to giving you a suprise😊";
+        msgBox.innerText =
+          "If you are thinking that I have used AI. Not at all — it is completely hand written. Just trying to give you a surprise 😊";
         return;
       }
 
@@ -124,7 +126,6 @@
       createHearts();
     }
 
-    // Perfect typing effect (spaces fixed)
     function typeEffect(text, element) {
       typing = true;
       let i = 0;
